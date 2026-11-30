@@ -1,0 +1,93 @@
+{
+  "model_name": "ZoroWAF Hybrid Dual-Layer Classifier",
+  "architecture": "Character n-gram TF-IDF (2-4) + 16 Engineered Lexical Features + Logistic Regression",
+  "timestamp": "2026-11-30 19:12:23",
+  "classes": [
+    "BENIGN",
+    "SQLI",
+    "SSRF",
+    "XSS"
+  ],
+  "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "inference_latency_ms": 0.148,
+    "training_samples": 1920,
+    "test_samples": 480
+  },
+  "confusion_matrix": {
+    "classes": [
+      "BENIGN",
+      "SQLI",
+      "SSRF",
+      "XSS"
+    ],
+    "matrix": [
+      [
+        120,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        120,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        120,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        120
+      ]
+    ]
+  },
+  "classification_report": {
+    "BENIGN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "SQLI": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "SSRF": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "XSS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 480.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 480.0
+    }
+  }
+}

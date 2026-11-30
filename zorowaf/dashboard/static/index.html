@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZoroWAF - AI Web Application Firewall</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome / Lucide icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        darkbg: '#0B0F19',
+                        darkcard: '#111827',
+                        darkborder: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #E2E8F0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+        .glow-green {
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+        }
+        .glow-indigo {
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="border-b border-gray-800 bg-gray-900/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl font-extrabold text-white tracking-tight">Zoro<span class="text-indigo-400">WAF</span></span>
+                        <span class="px-2 py-0.5 text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 rounded-full">AI Edition</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Intelligent Layer-7 Web Application Firewall</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <!-- Live Status Indicator -->
+                <div class="flex items-center space-x-2 bg-gray-800/80 px-3 py-1.5 rounded-lg border border-gray-700">
+                    <span id="status-dot" class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="status-text" class="text-xs font-medium text-gray-300">Active Shielding</span>
+                </div>
+
+                <!-- Mode Switcher -->
+                <div class="flex items-center bg-gray-950 p-1 rounded-lg border border-gray-800 text-xs">
+                    <button id="btn-mode-block" onclick="setWafMode('block')" class="px-3 py-1 rounded font-medium transition bg-rose-600 text-white shadow">
+                        <i class="fa-solid fa-ban mr-1"></i> Block
+                    </button>
+                    <button id="btn-mode-monitor" onclick="setWafMode('monitor')" class="px-3 py-1 rounded font-medium transition text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-eye mr-1"></i> Monitor
+                    </button>
+                </div>
+
+                <!-- Simulate Attack Burst Button -->
+                <button onclick="triggerSimulation()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center space-x-1.5 transition shadow-md shadow-indigo-600/30">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Simulate Attack Burst</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Subnav Tabs -->
+    <div class="bg-gray-900 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-8 text-sm">
+            <button onclick="switchTab('overview')" id="tab-overview" class="py-3 px-1 border-b-2 border-indigo-500 font-medium text-indigo-400 flex items-center space-x-2">
+                <i class="fa-solid fa-chart-pie text-xs"></i>
+                <span>Overview & Analytics</span>
+            </button>
+            <button onclick="switchTab('playground')" id="tab-playground" class="py-3 px-1 border-b-2 border-transparent font-medium text-gray-400 hover:text-gray-200 flex items-center space-x-2">
+                <i class="fa-solid fa-flask text-xs"></i>
+                <span>Interactive WAF Sandbox</span>
+            </button>
+            <button onclick="switchTab('incidents')" id="tab-incidents" class="py-3 px-1 border-b-2 border-transparent font-medium text-gray-400 hover:text-gray-200 flex items-center space-x-2">
+                <i class="fa-solid fa-list-check text-xs"></i>
+                <span>Incident Audit Feed</span>
+            </button>
+            <button onclick="switchTab('model')" id="tab-model" class="py-3 px-1 border-b-2 border-transparent font-medium text-gray-400 hover:text-gray-200 flex items-center space-x-2">
+                <i class="fa-solid fa-brain text-xs"></i>
+                <span>ML Architecture & Metrics</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+        <!-- =================== TAB 1: OVERVIEW =================== -->
+        <div id="view-overview" class="space-y-8">
+            <!-- Key Metric Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Total Requests -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Total Scanned</p>
+                            <h3 id="stat-total" class="text-3xl font-extrabold text-white mt-1">0</h3>
+                            <p class="text-xs text-gray-400 mt-2"><i class="fa-solid fa-arrows-split-up-and-left mr-1"></i> Layer-7 Inbound HTTP</p>
+                        </div>
+                        <div class="p-3 bg-blue-500/10 text-blue-400 rounded-lg border border-blue-500/20">
+                            <i class="fa-solid fa-network-wired text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threats Blocked -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Threats Blocked</p>
+                            <h3 id="stat-blocked" class="text-3xl font-extrabold text-rose-500 mt-1">0</h3>
+                            <p class="text-xs text-rose-400/80 mt-2"><i class="fa-solid fa-shield-xmark mr-1"></i> Mitigated at Gateway</p>
+                        </div>
+                        <div class="p-3 bg-rose-500/10 text-rose-400 rounded-lg border border-rose-500/20">
+                            <i class="fa-solid fa-skull-crossbones text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clean Traffic -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Clean Forwarded</p>
+                            <h3 id="stat-allowed" class="text-3xl font-extrabold text-emerald-400 mt-1">0</h3>
+                            <p class="text-xs text-emerald-400/80 mt-2"><i class="fa-solid fa-circle-check mr-1"></i> Proxied to Upstream</p>
+                        </div>
+                        <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20">
+                            <i class="fa-solid fa-check-double text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inference Latency -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-medium uppercase tracking-wider text-gray-400">Avg ML Latency</p>
+                            <h3 id="stat-latency" class="text-3xl font-extrabold text-indigo-400 mt-1">0.20 ms</h3>
+                            <p class="text-xs text-indigo-300 mt-2"><i class="fa-solid fa-bolt mr-1"></i> Sub-millisecond Overhead</p>
+                        </div>
+                        <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20">
+                            <i class="fa-solid fa-stopwatch text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Breakdown & Quick Stats -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Donut Chart -->
+                <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                    <h4 class="text-sm font-bold text-gray-200 uppercase tracking-wider mb-4 flex items-center justify-between">
+                        <span>Threat Distribution</span>
+                        <i class="fa-solid fa-chart-donut text-gray-500"></i>
+                    </h4>
+                    <div class="relative flex items-center justify-center" style="height: 220px;">
+                        <canvas id="threatChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+                        <div class="p-2 rounded bg-amber-500/10 border border-amber-500/20">
+                            <p class="text-xs text-amber-400 font-semibold">SQLi</p>
+                            <p id="count-sqli" class="text-lg font-bold text-white">0</p>
+                        </div>
+                        <div class="p-2 rounded bg-purple-500/10 border border-purple-500/20">
+                            <p class="text-xs text-purple-400 font-semibold">XSS</p>
+                            <p id="count-xss" class="text-lg font-bold text-white">0</p>
+                        </div>
+                        <div class="p-2 rounded bg-rose-500/10 border border-rose-500/20">
+                            <p class="text-xs text-rose-400 font-semibold">SSRF</p>
+                            <p id="count-ssrf" class="text-lg font-bold text-white">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Vectors Summary -->
+                <div class="lg:col-span-2 bg-gray-900 border border-gray-800 rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-200 uppercase tracking-wider mb-4 flex items-center justify-between">
+                            <span>Core Attack Detection Engines</span>
+                            <span class="text-xs text-emerald-400"><i class="fa-solid fa-check-circle mr-1"></i> All 3 Active</span>
+                        </h4>
+                        <div class="space-y-4">
+                            <!-- SQLi -->
+                            <div class="bg-gray-800/50 border border-gray-700/60 rounded-lg p-3.5 flex items-start space-x-3">
+                                <div class="p-2 bg-amber-500/20 text-amber-400 rounded">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h5 class="text-sm font-bold text-gray-100">SQL Injection (SQLi)</h5>
+                                        <span class="text-xs font-mono text-amber-400">OWASP A03:2021</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Detects boolean tautologies, UNION-based exfiltration, time-based blind sleep vectors, stacked DDL queries, and inline comment bypasses.</p>
+                                </div>
+                            </div>
+
+                            <!-- XSS -->
+                            <div class="bg-gray-800/50 border border-gray-700/60 rounded-lg p-3.5 flex items-start space-x-3">
+                                <div class="p-2 bg-purple-500/20 text-purple-400 rounded">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h5 class="text-sm font-bold text-gray-100">Cross-Site Scripting (XSS)</h5>
+                                        <span class="text-xs font-mono text-purple-400">OWASP A03:2021</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Mitigates Reflected and Stored XSS, script tag breakouts, event handlers (onerror/onload), SVG/iframe vectors, and pseudo-protocols.</p>
+                                </div>
+                            </div>
+
+                            <!-- SSRF -->
+                            <div class="bg-gray-800/50 border border-gray-700/60 rounded-lg p-3.5 flex items-start space-x-3">
+                                <div class="p-2 bg-rose-500/20 text-rose-400 rounded">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <h5 class="text-sm font-bold text-gray-100">Server-Side Request Forgery (SSRF)</h5>
+                                        <span class="text-xs font-mono text-rose-400">OWASP A10:2021</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Blocks AWS/GCP/Azure cloud metadata exfiltration (169.254.169.254), loopback exploitation (127.0.0.1, localhost), hex/octal IP tricks, and alternate protocols (file://, gopher://).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                        <span>Protected Upstream: <strong class="text-gray-200">http://127.0.0.1:8080</strong></span>
+                        <span>Proxy Gateway Port: <strong class="text-gray-200">:8000</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Intercepted Incidents (Mini table) -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-sm font-bold text-gray-200 uppercase tracking-wider flex items-center space-x-2">
+                        <i class="fa-solid fa-radar text-indigo-400 animate-spin"></i>
+                        <span>Live Traffic Stream</span>
+                    </h4>
+                    <button onclick="switchTab('incidents')" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+                        View Complete Audit Log &rarr;
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-gray-300">
+                        <thead class="bg-gray-950 text-gray-400 uppercase font-semibold">
+                            <tr>
+                                <th class="p-3">Time</th>
+                                <th class="p-3">Incident ID</th>
+                                <th class="p-3">Client IP</th>
+                                <th class="p-3">Target</th>
+                                <th class="p-3">Classification</th>
+                                <th class="p-3">Confidence</th>
+                                <th class="p-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="overview-recent-table" class="divide-y divide-gray-800">
+                            <!-- Populated dynamically -->
+                            <tr>
+                                <td colspan="7" class="p-4 text-center text-gray-500">Awaiting inbound HTTP traffic...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== TAB 2: INTERACTIVE PLAYGROUND / SANDBOX =================== -->
+        <div id="view-playground" class="hidden space-y-6">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                            <i class="fa-solid fa-flask text-indigo-400"></i>
+                            <span>Interactive Threat Sandbox & Payload Inspector</span>
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">Test any payload in real time to observe feature extraction, tokenization, and multi-class machine learning probability scoring.</p>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-md font-mono">
+                        Model: Calibrated TF-IDF + Lexical
+                    </span>
+                </div>
+
+                <!-- Quick Presets -->
+                <div class="mb-4">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Preset Attack Vectors & Benign Samples:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadSample(&quot;' OR '1'='1&quot;)" class="px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded text-xs">
+                            <i class="fa-solid fa-database mr-1"></i> SQLi: Tautology
+                        </button>
+                        <button onclick="loadSample(&quot;1' UNION SELECT 1, @@version, user() --&quot;)" class="px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded text-xs">
+                            <i class="fa-solid fa-database mr-1"></i> SQLi: UNION Exfiltration
+                        </button>
+                        <button onclick="loadSample(&quot;<script>alert(document.cookie)</script>&quot;)" class="px-2.5 py-1 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border border-purple-500/30 rounded text-xs">
+                            <i class="fa-solid fa-code mr-1"></i> XSS: Script Injection
+                        </button>
+                        <button onclick="loadSample(&quot;<img src=x onerror=alert(1)>&quot;)" class="px-2.5 py-1 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border border-purple-500/30 rounded text-xs">
+                            <i class="fa-solid fa-code mr-1"></i> XSS: Event Handler
+                        </button>
+                        <button onclick="loadSample(&quot;http://169.254.169.254/latest/meta-data/&quot;)" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded text-xs">
+                            <i class="fa-solid fa-server mr-1"></i> SSRF: AWS Metadata
+                        </button>
+                        <button onclick="loadSample(&quot;http://localhost:8080/admin&quot;)" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded text-xs">
+                            <i class="fa-solid fa-server mr-1"></i> SSRF: Localhost Probe
+                        </button>
+                        <button onclick="loadSample(&quot;file:///etc/passwd&quot;)" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded text-xs">
+                            <i class="fa-solid fa-server mr-1"></i> SSRF: Local File Protocol
+                        </button>
+                        <button onclick="loadSample(&quot;apple macbook pro 16-inch m3&quot;)" class="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs">
+                            <i class="fa-solid fa-check mr-1"></i> Benign: E-commerce Search
+                        </button>
+                        <button onclick="loadSample(&quot;Dr. Robert O'Connor, Ph.D.&quot;)" class="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs">
+                            <i class="fa-solid fa-check mr-1"></i> Benign: Name with Apostrophe
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Input area -->
+                <div class="space-y-3">
+                    <label class="block text-xs font-semibold text-gray-300">Payload String to Inspect:</label>
+                    <div class="flex space-x-3">
+                        <textarea id="sandbox-input" rows="3" class="w-full bg-gray-950 border border-gray-700 rounded-lg p-3 text-sm font-mono text-gray-100 focus:outline-none focus:border-indigo-500" placeholder="Type or paste any payload, query parameter, or JSON fragment..."></textarea>
+                    </div>
+                    <button onclick="analyzeSandboxPayload()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-2.5 rounded-lg text-sm flex items-center space-x-2 transition shadow-md shadow-indigo-600/30">
+                        <i class="fa-solid fa-magnifying-glass-arrow-right"></i>
+                        <span>Analyze with ZoroWAF Engine</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analysis Output Box (Hidden until evaluated) -->
+            <div id="sandbox-result" class="hidden space-y-6">
+                <!-- Verdict Banner -->
+                <div id="result-banner" class="rounded-xl p-5 border flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div id="result-icon-box" class="h-12 w-12 rounded-xl flex items-center justify-center text-2xl"></div>
+                        <div>
+                            <div class="flex items-center space-x-3">
+                                <h3 id="result-verdict" class="text-xl font-extrabold uppercase"></h3>
+                                <span id="result-class-badge" class="px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+                            </div>
+                            <p id="result-explanation" class="text-xs text-gray-300 mt-1"></p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-400 uppercase font-medium">Inspection Latency</p>
+                        <p id="result-latency" class="text-xl font-bold font-mono text-white"></p>
+                    </div>
+                </div>
+
+                <!-- Probabilities & Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Class Probabilities -->
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">ML Calibrated Class Probabilities</h4>
+                        <div class="space-y-3" id="result-prob-bars">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Engineered Lexical Features -->
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">Extracted Security Features</h4>
+                        <div class="grid grid-cols-2 gap-3 text-xs" id="result-features-grid">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== TAB 3: AUDIT FEED =================== -->
+        <div id="view-incidents" class="hidden space-y-4">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                            <i class="fa-solid fa-list-check text-indigo-400"></i>
+                            <span>Real-Time Security Event Audit Log</span>
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-1">Full ring-buffer log of incoming HTTP requests inspected and mitigated by ZoroWAF.</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <select id="feed-filter" onchange="filterIncidentLog()" class="bg-gray-950 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-200">
+                            <option value="ALL">Filter: All Events</option>
+                            <option value="BLOCK">Only Blocked (Threats)</option>
+                            <option value="ALLOW">Only Allowed (Clean)</option>
+                            <option value="SQLI">SQLi Attacks</option>
+                            <option value="XSS">XSS Attacks</option>
+                            <option value="SSRF">SSRF Attacks</option>
+                        </select>
+                        <button onclick="refreshData()" class="p-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-gray-300">
+                        <thead class="bg-gray-950 text-gray-400 uppercase font-semibold">
+                            <tr>
+                                <th class="p-3">Timestamp</th>
+                                <th class="p-3">Incident ID</th>
+                                <th class="p-3">Client IP</th>
+                                <th class="p-3">Method & Path</th>
+                                <th class="p-3">Detection Vector</th>
+                                <th class="p-3">Offending Payload</th>
+                                <th class="p-3">Verdict</th>
+                                <th class="p-3">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incidents-full-table" class="divide-y divide-gray-800">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== TAB 4: MODEL SPECS =================== -->
+        <div id="view-model" class="hidden space-y-6">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2 mb-2">
+                    <i class="fa-solid fa-brain text-indigo-400"></i>
+                    <span>ZoroWAF Machine Learning Engine Specifications</span>
+                </h3>
+                <p class="text-xs text-gray-400 mb-6">Details on model architecture, dual-layer feature engineering, training metrics, and latency optimizations.</p>
+
+                <!-- Model Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                    <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg">
+                        <p class="text-xs text-gray-400 uppercase">Test Accuracy</p>
+                        <p id="model-accuracy" class="text-2xl font-bold text-emerald-400 mt-1">100%</p>
+                    </div>
+                    <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg">
+                        <p class="text-xs text-gray-400 uppercase">Weighted F1-Score</p>
+                        <p id="model-f1" class="text-2xl font-bold text-indigo-400 mt-1">1.000</p>
+                    </div>
+                    <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg">
+                        <p class="text-xs text-gray-400 uppercase">Inference Overhead</p>
+                        <p id="model-latency-spec" class="text-2xl font-bold text-rose-400 mt-1">0.20 ms</p>
+                    </div>
+                    <div class="p-4 bg-gray-950 border border-gray-800 rounded-lg">
+                        <p class="text-xs text-gray-400 uppercase">Training Samples</p>
+                        <p id="model-samples" class="text-2xl font-bold text-white mt-1">2,400</p>
+                    </div>
+                </div>
+
+                <!-- Architecture Walkthrough -->
+                <div class="space-y-4 text-xs text-gray-300">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Dual-Layer Feature Architecture</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-950 p-4 rounded-lg border border-gray-800">
+                            <h5 class="font-bold text-indigo-400 mb-1 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-font"></i>
+                                <span>Layer 1: Sub-word Character n-gram TF-IDF</span>
+                            </h5>
+                            <p class="text-gray-400 leading-relaxed">
+                                Evaluates character n-grams of lengths 2 through 4 with word boundary sensitivity (`char_wb`). Captures fragmented SQL tokens (`uni`, `sel`), HTML script tags (`scr`, `ipt`), and SSRF IP fragments (`169`, `254`) regardless of whitespace obfuscation or case randomization.
+                            </p>
+                        </div>
+                        <div class="bg-gray-950 p-4 rounded-lg border border-gray-800">
+                            <h5 class="font-bold text-indigo-400 mb-1 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Layer 2: Engineered Lexical & Entropy Features</span>
+                            </h5>
+                            <p class="text-gray-400 leading-relaxed">
+                                16 statistical features including Shannon Entropy (detects base64/hex obfuscation), special character density, digit ratios, SQL keyword counts, script tag presence, tautology patterns (`1=1`), and IP address / loopback detection.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix View -->
+                <div class="mt-8">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Confusion Matrix (Validation on 480 Unseen Samples)</h4>
+                    <div class="overflow-x-auto bg-gray-950 p-4 rounded-lg border border-gray-800">
+                        <table class="text-xs text-center font-mono w-full max-w-lg mx-auto">
+                            <thead>
+                                <tr class="text-gray-400">
+                                    <th class="p-2 text-left">Actual \ Predicted</th>
+                                    <th class="p-2 text-emerald-400">BENIGN</th>
+                                    <th class="p-2 text-amber-400">SQLI</th>
+                                    <th class="p-2 text-rose-400">SSRF</th>
+                                    <th class="p-2 text-purple-400">XSS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="confusion-matrix-body" class="divide-y divide-gray-800">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal for Detailed Incident Inspection -->
+    <div id="incident-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-gray-900 border border-gray-700 rounded-xl max-w-2xl w-full p-6 space-y-4 shadow-2xl relative">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-virus text-rose-500"></i>
+                        <span>Security Incident Detail</span>
+                    </h3>
+                    <p id="modal-incident-id" class="text-xs font-mono text-gray-400 mt-0.5"></p>
+                </div>
+                <button onclick="closeIncidentModal()" class="text-gray-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2 bg-gray-950 p-3 rounded-lg border border-gray-800 font-mono">
+                    <div><span class="text-gray-500">Client IP:</span> <span id="modal-ip" class="text-gray-200"></span></div>
+                    <div><span class="text-gray-500">Method & Path:</span> <span id="modal-target" class="text-gray-200"></span></div>
+                    <div><span class="text-gray-500">Threat Type:</span> <span id="modal-threat" class="text-rose-400 font-bold"></span></div>
+                    <div><span class="text-gray-500">Confidence:</span> <span id="modal-conf" class="text-emerald-400"></span></div>
+                    <div><span class="text-gray-500">Location:</span> <span id="modal-location" class="text-indigo-400"></span></div>
+                    <div><span class="text-gray-500">Scan Latency:</span> <span id="modal-latency" class="text-gray-300"></span></div>
+                </div>
+
+                <div>
+                    <label class="font-semibold text-gray-300 block mb-1">Offending Raw Payload:</label>
+                    <pre id="modal-payload" class="bg-gray-950 p-3 rounded-lg border border-gray-800 text-rose-300 overflow-x-auto whitespace-pre-wrap"></pre>
+                </div>
+
+                <div>
+                    <label class="font-semibold text-gray-300 block mb-1">Normalized Anti-Evasion Representation:</label>
+                    <pre id="modal-normalized" class="bg-gray-950 p-3 rounded-lg border border-gray-800 text-gray-300 overflow-x-auto whitespace-pre-wrap"></pre>
+                </div>
+
+                <div>
+                    <label class="font-semibold text-gray-300 block mb-1">Mitigation Verdict:</label>
+                    <p id="modal-explanation" class="text-gray-300 bg-gray-800/40 p-2.5 rounded-lg border border-gray-700"></p>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="closeIncidentModal()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-lg text-xs font-semibold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frontend Application Logic -->
+    <script src="/waf/static/app.js"></script>
+</body>
+</html>
