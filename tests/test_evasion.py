@@ -42,3 +42,4 @@ def test_unicode_evasion(normalizer):
     unicode_payload = "\\u003cscript\\u003e"
     normalized = normalizer.normalize(unicode_payload)
     assert "<script>" in normalized
+

@@ -63,3 +63,4 @@ def test_benign_traffic(classifier):
 def test_inference_latency(classifier):
     res = classifier.analyze_payload("' OR '1'='1")
     assert res["latency_ms"] < 5.0, f"Latency too high: {res['latency_ms']} ms"
+

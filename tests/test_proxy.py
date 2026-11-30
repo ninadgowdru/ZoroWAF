@@ -58,3 +58,4 @@ def test_inspect_ssrf_in_header(inspector):
     assert incident is not None
     assert incident.attack_type == "SSRF"
     assert incident.location == "header:referer"
+
