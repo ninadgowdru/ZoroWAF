@@ -52,7 +52,23 @@
     "label": "BENIGN"
   },
   {
+    "text": "how to optimize select queries in postgresql",
+    "label": "BENIGN"
+  },
+  {
+    "text": "union of two sets in python mathematics",
+    "label": "BENIGN"
+  },
+  {
     "text": "where can i find internal documentation?",
+    "label": "BENIGN"
+  },
+  {
+    "text": "drop off package at fedex location",
+    "label": "BENIGN"
+  },
+  {
+    "text": "update profile picture and bio settings",
     "label": "BENIGN"
   },
   {
@@ -61,6 +77,10 @@
   },
   {
     "text": "O'Connor",
+    "label": "BENIGN"
+  },
+  {
+    "text": "O'Reilly Media Programming Books",
     "label": "BENIGN"
   },
   {
@@ -92,7 +112,7 @@
     "label": "BENIGN"
   },
   {
-    "text": "User updated profile status to: 'Working on exciting project!'",
+    "text": "User updated profile status to: Working on exciting project!",
     "label": "BENIGN"
   },
   {
@@ -132,6 +152,10 @@
     "label": "BENIGN"
   },
   {
+    "text": "https://api.github.com/repos/fastapi/fastapi",
+    "label": "BENIGN"
+  },
+  {
     "text": "https://docs.python.org/3/library/urllib.parse.html",
     "label": "BENIGN"
   },
@@ -148,6 +172,26 @@
     "label": "BENIGN"
   },
   {
+    "text": "/search",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/profile",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/login",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/comments",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/fetch_preview",
+    "label": "BENIGN"
+  },
+  {
     "text": "total = price * quantity + tax",
     "label": "BENIGN"
   },
@@ -156,11 +200,15 @@
     "label": "BENIGN"
   },
   {
-    "text": "print('Hello world!')",
+    "text": "100% pure cotton t-shirt size medium",
     "label": "BENIGN"
   },
   {
-    "text": "git commit -m 'Fixed typo in login controller'",
+    "text": "C++ and Python software architecture",
+    "label": "BENIGN"
+  },
+  {
+    "text": "git commit -m Fixed typo in login controller",
     "label": "BENIGN"
   },
   {
@@ -168,11 +216,11 @@
     "label": "BENIGN"
   },
   {
-    "text": "{\"user\": \"git commit -m 'Fixed typo in login controller'\"}",
+    "text": "{\"user\": \"/api/v2/products?limit=25&offset=50&sort=created_at:desc\"}",
     "label": "BENIGN"
   },
   {
-    "text": "Note: John Doe",
+    "text": "Note: union of two sets in python mathematics",
     "label": "BENIGN"
   },
   {
@@ -180,43 +228,47 @@
     "label": "BENIGN"
   },
   {
-    "text": "Note: John Doe",
+    "text": "Note: union of two sets in python mathematics",
     "label": "BENIGN"
   },
   {
-    "text": "category={\"username\": \"dev_alex\", \"theme\": \"system\", \"email_alerts\": true}",
+    "text": "category=+1 (555) 234-5678",
     "label": "BENIGN"
   },
   {
-    "text": "{\"redirect_to\": \"SELECT category from navigation bar\"}",
+    "text": "{\"email\": \"total = price * quantity + tax\"}",
     "label": "BENIGN"
   },
   {
-    "text": "/view/49897?detail=+1+(555)+234-5678",
+    "text": "redirect_to=how to optimize select queries in postgresql",
     "label": "BENIGN"
   },
   {
-    "text": "Note: Software Engineer with 4 years experience in Python and Go.",
+    "text": "Dr. Robert Smith, Ph.D. 748",
     "label": "BENIGN"
   },
   {
-    "text": "Note: order tracking number AB92817294US",
+    "text": "/view/10428?detail=application/json;+charset=utf-8",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"User updated profile status to: 'Working on exciting project!'\"}",
+    "text": "redirect_to=version 1.4.2-beta released",
     "label": "BENIGN"
   },
   {
-    "text": "/view/13338?detail=john.doe@example.com",
+    "text": "{\"lang\": \"/images/avatars/user_1029.png\"}",
     "label": "BENIGN"
   },
   {
-    "text": "{\"search\": \"application/json; charset=utf-8\"}",
+    "text": "/view/59529?detail=nike+air+force+1+white+size+10",
     "label": "BENIGN"
   },
   {
-    "text": "{\"search\": \"Dr. Robert Smith, Ph.D.\"}",
+    "text": "/view/27560?detail=SELECT+category+from+navigation+bar",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"search\": \"/profile\"}",
     "label": "BENIGN"
   },
   {
@@ -224,27 +276,27 @@
     "label": "BENIGN"
   },
   {
-    "text": "redirect_to=John Doe",
+    "text": "redirect_to=union of two sets in python mathematics",
     "label": "BENIGN"
   },
   {
-    "text": "Note: Suite 400, 742 Evergreen Terrace, Springfield, OR 97477",
+    "text": "{\"email\": \"C++ and Python software architecture\"}",
     "label": "BENIGN"
   },
   {
-    "text": "Suite 400, 742 Evergreen Terrace, Springfield, OR 97477 906",
+    "text": "https://example.com/checkout/summary 512",
     "label": "BENIGN"
   },
   {
-    "text": "Note: search?q=machine+learning+papers&year=2024",
+    "text": "{\"search\": \"/static/css/main.min.css?v=3.2.1\"}",
     "label": "BENIGN"
   },
   {
-    "text": "/view/76584?detail=/api/v2/products?limit=25&offset=50&sort=created_at:desc",
+    "text": "/view/76584?detail=/fetch_preview",
     "label": "BENIGN"
   },
   {
-    "text": "search=John Doe",
+    "text": "search=union of two sets in python mathematics",
     "label": "BENIGN"
   },
   {
@@ -256,31 +308,31 @@
     "label": "BENIGN"
   },
   {
-    "text": "Note: Mary-Jane Watson",
+    "text": "Note: drop off package at fedex location",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"Dr. Robert Smith, Ph.D.\"}",
+    "text": "total = price * quantity + tax 301",
     "label": "BENIGN"
   },
   {
-    "text": "{\"lang\": \"application/json; charset=utf-8\"}",
+    "text": "/view/94746?detail=SELECT+category+from+navigation+bar",
     "label": "BENIGN"
   },
   {
-    "text": "Note: https://github.com/torvalds/linux",
+    "text": "Note: {\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}}",
     "label": "BENIGN"
   },
   {
-    "text": "Note: learn how to prevent cross-site scripting attacks",
+    "text": "{\"search\": \"https://api.github.com/repos/fastapi/fastapi\"}",
     "label": "BENIGN"
   },
   {
-    "text": "/view/2652?detail=apple+iphone+15+pro+max+256gb",
+    "text": "user=application/json; charset=utf-8",
     "label": "BENIGN"
   },
   {
-    "text": "Note: support+urgent@techcompany.io",
+    "text": "Note: john.doe@example.com",
     "label": "BENIGN"
   },
   {
@@ -288,59 +340,63 @@
     "label": "BENIGN"
   },
   {
-    "text": "/view/72163?detail=filter+by+price:+min=50&max=200&category=books",
+    "text": "Note: x > 10 and y < 20",
     "label": "BENIGN"
   },
   {
-    "text": "{\"category\": \"https://docs.python.org/3/library/urllib.parse.html\"}",
+    "text": "Note: SELECT category from navigation bar",
     "label": "BENIGN"
   },
   {
-    "text": "Note: support+urgent@techcompany.io",
+    "text": "/view/52396?detail=total+=+price+*+quantity+++tax",
     "label": "BENIGN"
   },
   {
-    "text": "/view/29551?detail={\"id\":+\"usr_99a8b7c6\",+\"role\":+\"editor\",+\"assigned_tickets\":+[101,+104]}",
+    "text": "address=User updated profile status to: Working on exciting project!",
     "label": "BENIGN"
   },
   {
-    "text": "category=best mechanical keyboard for coding",
+    "text": "user=Mary-Jane Watson",
     "label": "BENIGN"
   },
   {
-    "text": "Note: John Doe",
+    "text": "user=data structures and algorithms roadmap",
     "label": "BENIGN"
   },
   {
-    "text": "{\"address\": \"O'Connor\"}",
+    "text": "Mary-Jane Watson 686",
     "label": "BENIGN"
   },
   {
-    "text": "/images/avatars/user_1029.png 827",
+    "text": "how to optimize select queries in postgresql 804",
     "label": "BENIGN"
   },
   {
-    "text": "/view/86474?detail=learn+how+to+prevent+cross-site+scripting+attacks",
+    "text": "C++ and Python software architecture 100",
     "label": "BENIGN"
   },
   {
-    "text": "email={\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}}",
+    "text": "email=Dr. Robert Smith, Ph.D.",
     "label": "BENIGN"
   },
   {
-    "text": "{\"redirect_to\": \"machine learning tutorial for beginners\"}",
+    "text": "/view/52872?detail=/search",
     "label": "BENIGN"
   },
   {
-    "text": "/view/55396?detail=learn+how+to+prevent+cross-site+scripting+attacks",
+    "text": "Note: C++ and Python software architecture",
     "label": "BENIGN"
   },
   {
-    "text": "Note: application/json; charset=utf-8",
+    "text": "User updated profile status to: Working on exciting project! 286",
     "label": "BENIGN"
   },
   {
-    "text": "{\"user\": \"nike air force 1 white size 10\"}",
+    "text": "id=where can i find internal documentation?",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"id\": \"/static/css/main.min.css?v=3.2.1\"}",
     "label": "BENIGN"
   },
   {
@@ -352,19 +408,19 @@
     "label": "BENIGN"
   },
   {
-    "text": "Note: application/json; charset=utf-8",
+    "text": "Note: 100% pure cotton t-shirt size medium",
     "label": "BENIGN"
   },
   {
-    "text": "search=https://example.com/checkout/summary",
+    "text": "{\"search\": \"/images/avatars/user_1029.png\"}",
     "label": "BENIGN"
   },
   {
-    "text": "Note: total = price * quantity + tax",
+    "text": "Note: machine learning tutorial for beginners",
     "label": "BENIGN"
   },
   {
-    "text": "{\"user\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\"}",
+    "text": "{\"user\": \"{\"status\": \"success\", \"code\": 200, \"data\": {\"items\": [1, 2, 3]}}\"}",
     "label": "BENIGN"
   },
   {
@@ -372,39 +428,91 @@
     "label": "BENIGN"
   },
   {
-    "text": "Note: O'Connor",
+    "text": "Note: where can i find internal documentation?",
     "label": "BENIGN"
   },
   {
-    "text": "/view/26872?detail=/images/avatars/user_1029.png",
+    "text": "/view/26872?detail=https://example.com/checkout/summary",
     "label": "BENIGN"
   },
   {
-    "text": "/view/17254?detail=O'Connor",
+    "text": "/view/17254?detail=where+can+i+find+internal+documentation?",
     "label": "BENIGN"
   },
   {
-    "text": "Note: application/json; charset=utf-8",
+    "text": "Note: Welcome to our platform! Please read the terms of service.",
     "label": "BENIGN"
   },
   {
-    "text": "Note: /images/avatars/user_1029.png",
+    "text": "Note: https://example.com/checkout/summary",
     "label": "BENIGN"
   },
   {
-    "text": "{\"redirect_to\": \"Mary-Jane Watson\"}",
+    "text": "{\"redirect_to\": \"drop off package at fedex location\"}",
     "label": "BENIGN"
   },
   {
-    "text": "Note: User updated profile status to: 'Working on exciting project!'",
+    "text": "Note: john.doe@example.com",
     "label": "BENIGN"
   },
   {
-    "text": "{\"lang\": \"support+urgent@techcompany.io\"}",
+    "text": "Note: /login",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"Mary-Jane Watson\"}",
+    "text": "id=O'Connor",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"lang\": \"/fetch_preview\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/90211?detail=/login",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}} 95",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"user\": \"version 1.4.2-beta released\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: /api/v2/products?limit=25&offset=50&sort=created_at:desc",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"user\": \"/login\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"redirect_to\": \"application/json; charset=utf-8\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "search=Software Engineer with 4 years experience in Python and Go.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/87516?detail=Dr.+Robert+Smith,+Ph.D.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"search\": \"x > 10 and y < 20\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/3348?detail=C+++and+Python+software+architecture",
+    "label": "BENIGN"
+  },
+  {
+    "text": "email=100% pure cotton t-shirt size medium",
+    "label": "BENIGN"
+  },
+  {
+    "text": "support+urgent@techcompany.io 205",
     "label": "BENIGN"
   },
   {
@@ -412,59 +520,11 @@
     "label": "BENIGN"
   },
   {
-    "text": "lang=git commit -m 'Fixed typo in login controller'",
+    "text": "/view/9199?detail=Suite+400,+742+Evergreen+Terrace,+Springfield,+OR+97477",
     "label": "BENIGN"
   },
   {
-    "text": "/view/5878?detail=weather+forecast+new+york+tomorrow",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Note: filter by price: min=50&max=200&category=books",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"id\": \"{\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}}\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"redirect_to\": \"/api/v2/products?limit=25&offset=50&sort=created_at:desc\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "search={\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/87516?detail=Software+Engineer+with+4+years+experience+in+Python+and+Go.",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"search\": \"/static/css/main.min.css?v=3.2.1\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/23609?detail=what+is+the+difference+between+sql+and+nosql?",
-    "label": "BENIGN"
-  },
-  {
-    "text": "category={\"username\": \"dev_alex\", \"theme\": \"system\", \"email_alerts\": true}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Welcome to our platform! Please read the terms of service. 205",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"category\": \"Software Engineer with 4 years experience in Python and Go.\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/9199?detail={\"status\":+\"success\",+\"code\":+200,+\"data\":+{\"items\":+[1,+2,+3]}}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/3717?detail=Software+Engineer+with+4+years+experience+in+Python+and+Go.",
+    "text": "/view/3717?detail=Dr.+Robert+Smith,+Ph.D.",
     "label": "BENIGN"
   },
   {
@@ -472,11 +532,11 @@
     "label": "BENIGN"
   },
   {
-    "text": "redirect_to=Software Engineer with 4 years experience in Python and Go.",
+    "text": "redirect_to=Dr. Robert Smith, Ph.D.",
     "label": "BENIGN"
   },
   {
-    "text": "Welcome to our platform! Please read the terms of service. 726",
+    "text": "support+urgent@techcompany.io 726",
     "label": "BENIGN"
   },
   {
@@ -484,75 +544,19 @@
     "label": "BENIGN"
   },
   {
-    "text": "/view/94439?detail=print('Hello+world!')",
+    "text": "/view/94439?detail=https://docs.python.org/3/library/urllib.parse.html",
     "label": "BENIGN"
   },
   {
-    "text": "/view/42853?detail=https://github.com/torvalds/linux",
+    "text": "/view/42853?detail={\"query\":+\"products\",+\"filter\":+{\"active\":+true,+\"stock_gt\":+0}}",
     "label": "BENIGN"
   },
   {
-    "text": "/static/css/main.min.css?v=3.2.1 681",
+    "text": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 681",
     "label": "BENIGN"
   },
   {
-    "text": "lang=what is the difference between sql and nosql?",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Note: support+urgent@techcompany.io",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"address\": \"x > 10 and y < 20\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/86456?detail=https://github.com/torvalds/linux",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/98553?detail=https://github.com/torvalds/linux",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"search\": \"John Doe\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Note: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"address\": \"learn how to prevent cross-site scripting attacks\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"id\": \"version 1.4.2-beta released\"}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "address=https://docs.python.org/3/library/urllib.parse.html",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Note: application/json; charset=utf-8",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Note: x > 10 and y < 20",
-    "label": "BENIGN"
-  },
-  {
-    "text": "{\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}} 883",
-    "label": "BENIGN"
-  },
-  {
-    "text": "Note: {\"id\": \"usr_99a8b7c6\", \"role\": \"editor\", \"assigned_tickets\": [101, 104]}",
-    "label": "BENIGN"
-  },
-  {
-    "text": "/view/57754?detail=https://example.com/checkout/summary",
+    "text": "search=/search",
     "label": "BENIGN"
   },
   {
@@ -560,7 +564,55 @@
     "label": "BENIGN"
   },
   {
-    "text": "{\"search\": \"weather forecast new york tomorrow\"}",
+    "text": "{\"address\": \"https://api.github.com/repos/fastapi/fastapi\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/86456?detail={\"query\":+\"products\",+\"filter\":+{\"active\":+true,+\"stock_gt\":+0}}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/98553?detail={\"query\":+\"products\",+\"filter\":+{\"active\":+true,+\"stock_gt\":+0}}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"search\": \"union of two sets in python mathematics\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: {\"status\": \"success\", \"code\": 200, \"data\": {\"items\": [1, 2, 3]}}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"address\": \"learn how to prevent cross-site scripting attacks\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"id\": \"/static/css/main.min.css?v=3.2.1\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "address=C++ and Python software architecture",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: Welcome to our platform! Please read the terms of service.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: https://api.github.com/repos/fastapi/fastapi",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Software Engineer with 4 years experience in Python and Go. 883",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: User updated profile status to: Working on exciting project!",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/57754?detail={\"username\":+\"dev_alex\",+\"theme\":+\"system\",+\"email_alerts\":+true}",
     "label": "BENIGN"
   },
   {
@@ -568,59 +620,67 @@
     "label": "BENIGN"
   },
   {
-    "text": "application/json; charset=utf-8 853",
+    "text": "{\"search\": \"weather forecast new york tomorrow\"}",
     "label": "BENIGN"
   },
   {
-    "text": "/view/62618?detail=Welcome+to+our+platform!+Please+read+the+terms+of+service.",
+    "text": "/view/54477?detail=/login",
     "label": "BENIGN"
   },
   {
-    "text": "Note: support+urgent@techcompany.io",
+    "text": "application/json; charset=utf-8 212",
     "label": "BENIGN"
   },
   {
-    "text": "x > 10 and y < 20 280",
+    "text": "/view/62618?detail=support+urgent@techcompany.io",
     "label": "BENIGN"
   },
   {
-    "text": "https://example.com/checkout/summary 685",
+    "text": "Note: O'Connor",
     "label": "BENIGN"
   },
   {
-    "text": "address=SELECT category from navigation bar",
+    "text": "C++ and Python software architecture 280",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"{\"status\": \"success\", \"code\": 200, \"data\": {\"items\": [1, 2, 3]}}\"}",
+    "text": "{\"username\": \"dev_alex\", \"theme\": \"system\", \"email_alerts\": true} 685",
     "label": "BENIGN"
   },
   {
-    "text": "/view/34199?detail=application/json;+charset=utf-8",
+    "text": "Note: /comments",
     "label": "BENIGN"
   },
   {
-    "text": "where can i find internal documentation? 780",
+    "text": "best mechanical keyboard for coding 659",
     "label": "BENIGN"
   },
   {
-    "text": "email=Dr. Robert Smith, Ph.D.",
+    "text": "filter by price: min=50&max=200&category=books 267",
     "label": "BENIGN"
   },
   {
-    "text": "user=/api/v2/products?limit=25&offset=50&sort=created_at:desc",
+    "text": "O'Reilly Media Programming Books 346",
     "label": "BENIGN"
   },
   {
-    "text": "user=version 1.4.2-beta released",
+    "text": "email=update profile picture and bio settings",
     "label": "BENIGN"
   },
   {
-    "text": "search=print('Hello world!')",
+    "text": "user=/fetch_preview",
     "label": "BENIGN"
   },
   {
-    "text": "/view/91780?detail=/images/avatars/user_1029.png",
+    "text": "user=x > 10 and y < 20",
+    "label": "BENIGN"
+  },
+  {
+    "text": "search=https://docs.python.org/3/library/urllib.parse.html",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/91780?detail=https://example.com/checkout/summary",
     "label": "BENIGN"
   },
   {
@@ -636,39 +696,39 @@
     "label": "BENIGN"
   },
   {
-    "text": "x > 10 and y < 20 546",
+    "text": "/search 546",
     "label": "BENIGN"
   },
   {
-    "text": "User updated profile status to: 'Working on exciting project!' 870",
+    "text": "/view/66417?detail=/images/avatars/user_1029.png",
     "label": "BENIGN"
   },
   {
-    "text": "https://example.com/checkout/summary 651",
+    "text": "/view/13933?detail=apple+iphone+15+pro+max+256gb",
     "label": "BENIGN"
   },
   {
-    "text": "/view/96280?detail=search?q=machine+learning+papers&year=2024",
+    "text": "Note: /api/v2/products?limit=25&offset=50&sort=created_at:desc",
     "label": "BENIGN"
   },
   {
-    "text": "Note: print('Hello world!')",
+    "text": "Note: /static/css/main.min.css?v=3.2.1",
     "label": "BENIGN"
   },
   {
-    "text": "Dr. Robert Smith, Ph.D. 286",
+    "text": "update profile picture and bio settings 286",
     "label": "BENIGN"
   },
   {
-    "text": "O'Connor 30",
+    "text": "where can i find internal documentation? 30",
     "label": "BENIGN"
   },
   {
-    "text": "/view/27902?detail=Suite+400,+742+Evergreen+Terrace,+Springfield,+OR+97477",
+    "text": "/view/27902?detail=O'Reilly+Media+Programming+Books",
     "label": "BENIGN"
   },
   {
-    "text": "Note: +1 (555) 234-5678",
+    "text": "Note: Mary-Jane Watson",
     "label": "BENIGN"
   },
   {
@@ -676,19 +736,19 @@
     "label": "BENIGN"
   },
   {
-    "text": "/static/css/main.min.css?v=3.2.1 729",
+    "text": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 729",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"usr_99a8b7c6\", \"role\": \"editor\", \"assigned_tickets\": [101, 104]} 227",
+    "text": "User updated profile status to: Working on exciting project! 227",
     "label": "BENIGN"
   },
   {
-    "text": "Note: O'Connor",
+    "text": "/view/87126?detail=/profile",
     "label": "BENIGN"
   },
   {
-    "text": "Software Engineer with 4 years experience in Python and Go. 720",
+    "text": "/view/97871?detail={\"status\":+\"success\",+\"code\":+200,+\"data\":+{\"items\":+[1,+2,+3]}}",
     "label": "BENIGN"
   },
   {
@@ -696,15 +756,19 @@
     "label": "BENIGN"
   },
   {
-    "text": "Suite 400, 742 Evergreen Terrace, Springfield, OR 97477 222",
+    "text": "Note: order tracking number AB92817294US",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"Dr. Robert Smith, Ph.D.\"}",
+    "text": "total = price * quantity + tax 757",
     "label": "BENIGN"
   },
   {
-    "text": "Note: User updated profile status to: 'Working on exciting project!'",
+    "text": "{\"id\": \"update profile picture and bio settings\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: john.doe@example.com",
     "label": "BENIGN"
   },
   {
@@ -712,15 +776,39 @@
     "label": "BENIGN"
   },
   {
-    "text": "/view/1707?detail=filter+by+price:+min=50&max=200&category=books",
+    "text": "search=/profile",
     "label": "BENIGN"
   },
   {
-    "text": "address=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "text": "/view/62846?detail=https://example.com/checkout/summary",
     "label": "BENIGN"
   },
   {
-    "text": "Mary-Jane Watson 411",
+    "text": "user=what is the difference between sql and nosql?",
+    "label": "BENIGN"
+  },
+  {
+    "text": "address=Suite 400, 742 Evergreen Terrace, Springfield, OR 97477",
+    "label": "BENIGN"
+  },
+  {
+    "text": "search=search?q=machine+learning+papers&year=2024",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 390",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: User updated profile status to: Working on exciting project!",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/82087?detail=machine+learning+tutorial+for+beginners",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: /images/avatars/user_1029.png",
     "label": "BENIGN"
   },
   {
@@ -728,75 +816,187 @@
     "label": "BENIGN"
   },
   {
-    "text": "support+urgent@techcompany.io 572",
+    "text": "/view/30440?detail={\"status\":+\"success\",+\"code\":+200,+\"data\":+{\"items\":+[1,+2,+3]}}",
     "label": "BENIGN"
   },
   {
-    "text": "x > 10 and y < 20 931",
+    "text": "/view/90196?detail=/profile",
     "label": "BENIGN"
   },
   {
-    "text": "email=support+urgent@techcompany.io",
+    "text": "{\"email\": \"100% pure cotton t-shirt size medium\"}",
     "label": "BENIGN"
   },
   {
-    "text": "/view/82087?detail=print('Hello+world!')",
+    "text": "search=/static/css/main.min.css?v=3.2.1",
     "label": "BENIGN"
   },
   {
-    "text": "search=weather forecast new york tomorrow",
+    "text": "SELECT category from navigation bar 128",
     "label": "BENIGN"
   },
   {
-    "text": "Note: SELECT category from navigation bar",
+    "text": "Note: /profile",
     "label": "BENIGN"
   },
   {
-    "text": "/view/30440?detail=Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36",
+    "text": "{\"username\": \"dev_alex\", \"theme\": \"system\", \"email_alerts\": true} 41",
     "label": "BENIGN"
   },
   {
-    "text": "Note: application/json; charset=utf-8",
+    "text": "{\"lang\": \"/fetch_preview\"}",
     "label": "BENIGN"
   },
   {
-    "text": "{\"id\": \"learn how to prevent cross-site scripting attacks\"}",
+    "text": "{\"lang\": \"/search\"}",
     "label": "BENIGN"
   },
   {
-    "text": "/view/7916?detail=Dr.+Robert+Smith,+Ph.D.",
+    "text": "{\"status\": \"success\", \"code\": 200, \"data\": {\"items\": [1, 2, 3]}} 600",
     "label": "BENIGN"
   },
   {
-    "text": "/view/16399?detail=x+>+10+and+y+<+20",
+    "text": "/api/v2/products?limit=25&offset=50&sort=created_at:desc 357",
     "label": "BENIGN"
   },
   {
-    "text": "Note: {\"status\": \"success\", \"code\": 200, \"data\": {\"items\": [1, 2, 3]}}",
+    "text": "Mary-Jane Watson 338",
     "label": "BENIGN"
   },
   {
-    "text": "email=how to implement jwt authentication in fastapi",
+    "text": "/profile 968",
     "label": "BENIGN"
   },
   {
-    "text": "/view/88217?detail=weather+forecast+new+york+tomorrow",
+    "text": "/view/11642?detail=git+commit+-m+Fixed+typo+in+login+controller",
     "label": "BENIGN"
   },
   {
-    "text": "/images/avatars/user_1029.png 532",
+    "text": "id=O'Reilly Media Programming Books",
     "label": "BENIGN"
   },
   {
-    "text": "Dr. Robert Smith, Ph.D. 834",
+    "text": "Note: /images/avatars/user_1029.png",
     "label": "BENIGN"
   },
   {
-    "text": "/view/53623?detail=weather+forecast+new+york+tomorrow",
+    "text": "{\"address\": \"john.doe@example.com\"}",
     "label": "BENIGN"
   },
   {
-    "text": "nike air force 1 white size 10 711",
+    "text": "update profile picture and bio settings 902",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/93132?detail=order+tracking+number+AB92817294US",
+    "label": "BENIGN"
+  },
+  {
+    "text": "user=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/65423?detail=Welcome+to+our+platform!+Please+read+the+terms+of+service.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"email\": \"{\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}}\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: Welcome to our platform! Please read the terms of service.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"query\": \"products\", \"filter\": {\"active\": true, \"stock_gt\": 0}} 792",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/37172?detail=Mary-Jane+Watson",
+    "label": "BENIGN"
+  },
+  {
+    "text": "version 1.4.2-beta released 552",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/59782?detail=Dr.+Robert+Smith,+Ph.D.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "learn how to prevent cross-site scripting attacks 877",
+    "label": "BENIGN"
+  },
+  {
+    "text": "how to implement jwt authentication in fastapi 936",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: support+urgent@techcompany.io",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: https://github.com/torvalds/linux",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"search\": \"Welcome to our platform! Please read the terms of service.\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "data structures and algorithms roadmap 639",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: /static/css/main.min.css?v=3.2.1",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: support+urgent@techcompany.io",
+    "label": "BENIGN"
+  },
+  {
+    "text": "category=data structures and algorithms roadmap",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/58253?detail=Software+Engineer+with+4+years+experience+in+Python+and+Go.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/7455?detail=best+mechanical+keyboard+for+coding",
+    "label": "BENIGN"
+  },
+  {
+    "text": "john.doe@example.com 544",
+    "label": "BENIGN"
+  },
+  {
+    "text": "Note: https://example.com/checkout/summary",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"address\": \"support+urgent@techcompany.io\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "lang=Welcome to our platform! Please read the terms of service.",
+    "label": "BENIGN"
+  },
+  {
+    "text": "{\"lang\": \"C++ and Python software architecture\"}",
+    "label": "BENIGN"
+  },
+  {
+    "text": "data structures and algorithms roadmap 307",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/profile 204",
+    "label": "BENIGN"
+  },
+  {
+    "text": "/view/50086?detail={\"status\":+\"success\",+\"code\":+200,+\"data\":+{\"items\":+[1,+2,+3]}}",
     "label": "BENIGN"
   }
 ]

@@ -1,25 +1,57 @@
 {
-  "model_name": "ZoroWAF Hybrid Dual-Layer Classifier",
-  "architecture": "Character n-gram TF-IDF (2-4) + 16 Engineered Lexical Features + Logistic Regression",
-  "timestamp": "2026-11-30 19:12:23",
+  "model_name": "ZoroWAF Hybrid Dual-Layer Classifier (LogisticRegression)",
+  "selected_model": "LogisticRegression",
+  "architecture": "Character n-gram TF-IDF (2-4) + 24 Engineered Lexical Features + LogisticRegression",
+  "timestamp": "2026-12-17 11:56:31",
   "classes": [
     "BENIGN",
+    "CMDI",
+    "PATH_TRAVERSAL",
     "SQLI",
     "SSRF",
     "XSS"
   ],
+  "feature_count_lexical": 24,
   "metrics": {
     "accuracy": 1.0,
     "precision": 1.0,
     "recall": 1.0,
     "f1_score": 1.0,
-    "inference_latency_ms": 0.148,
-    "training_samples": 1920,
-    "test_samples": 480
+    "cv_5fold_f1_mean": 1.0,
+    "cv_5fold_f1_std": 0.0,
+    "adversarial_evasion_pass_rate": 1.0,
+    "inference_latency_ms": 0.165,
+    "training_samples": 2880,
+    "test_samples": 720
   },
+  "model_benchmarks": [
+    {
+      "model": "LogisticRegression",
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "train_time_sec": 1.149,
+      "inference_latency_ms": 0.188
+    },
+    {
+      "model": "CalibratedLinearSVC",
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "train_time_sec": 1.368,
+      "inference_latency_ms": 0.16
+    },
+    {
+      "model": "RandomForest",
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "train_time_sec": 0.694,
+      "inference_latency_ms": 0.225
+    }
+  ],
   "confusion_matrix": {
     "classes": [
       "BENIGN",
+      "CMDI",
+      "PATH_TRAVERSAL",
       "SQLI",
       "SSRF",
       "XSS"
@@ -29,9 +61,29 @@
         120,
         0,
         0,
+        0,
+        0,
         0
       ],
       [
+        0,
+        120,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        120,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
         0,
         120,
         0,
@@ -40,10 +92,14 @@
       [
         0,
         0,
+        0,
+        0,
         120,
         0
       ],
       [
+        0,
+        0,
         0,
         0,
         0,
@@ -53,6 +109,18 @@
   },
   "classification_report": {
     "BENIGN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "CMDI": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 120.0
+    },
+    "PATH_TRAVERSAL": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
@@ -81,13 +149,13 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 480.0
+      "support": 720.0
     },
     "weighted avg": {
       "precision": 1.0,
       "recall": 1.0,
       "f1-score": 1.0,
-      "support": 480.0
+      "support": 720.0
     }
   }
 }

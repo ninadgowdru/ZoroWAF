@@ -131,6 +131,16 @@ def fetch_preview(req: Optional[PreviewRequest] = None, url: Optional[str] = Non
         "mime_type": "text/html"
     }
 
+@mock_app.get("/download")
+@mock_app.get("/api/download")
+def download_file(file: str = "readme.txt"):
+    return {"status": "ok", "file": file, "size_bytes": 2048}
+
+@mock_app.post("/ping")
+@mock_app.post("/api/ping")
+def ping_host(payload: dict):
+    return {"status": "ok", "host": payload.get("host", "8.8.8.8"), "rtt_ms": 12.4}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(mock_app, host="127.0.0.1", port=8080)

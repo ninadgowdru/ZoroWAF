@@ -200,18 +200,26 @@
                     <div class="relative flex items-center justify-center" style="height: 220px;">
                         <canvas id="threatChart"></canvas>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+                    <div class="grid grid-cols-5 gap-1.5 mt-4 text-center">
                         <div class="p-2 rounded bg-amber-500/10 border border-amber-500/20">
-                            <p class="text-xs text-amber-400 font-semibold">SQLi</p>
-                            <p id="count-sqli" class="text-lg font-bold text-white">0</p>
+                            <p class="text-[11px] text-amber-400 font-semibold">SQLi</p>
+                            <p id="count-sqli" class="text-base font-bold text-white">0</p>
                         </div>
                         <div class="p-2 rounded bg-purple-500/10 border border-purple-500/20">
-                            <p class="text-xs text-purple-400 font-semibold">XSS</p>
-                            <p id="count-xss" class="text-lg font-bold text-white">0</p>
+                            <p class="text-[11px] text-purple-400 font-semibold">XSS</p>
+                            <p id="count-xss" class="text-base font-bold text-white">0</p>
                         </div>
                         <div class="p-2 rounded bg-rose-500/10 border border-rose-500/20">
-                            <p class="text-xs text-rose-400 font-semibold">SSRF</p>
-                            <p id="count-ssrf" class="text-lg font-bold text-white">0</p>
+                            <p class="text-[11px] text-rose-400 font-semibold">SSRF</p>
+                            <p id="count-ssrf" class="text-base font-bold text-white">0</p>
+                        </div>
+                        <div class="p-2 rounded bg-cyan-500/10 border border-cyan-500/20">
+                            <p class="text-[11px] text-cyan-400 font-semibold">CMDI</p>
+                            <p id="count-cmdi" class="text-base font-bold text-white">0</p>
+                        </div>
+                        <div class="p-2 rounded bg-pink-500/10 border border-pink-500/20">
+                            <p class="text-[11px] text-pink-400 font-semibold">LFI</p>
+                            <p id="count-traversal" class="text-base font-bold text-white">0</p>
                         </div>
                     </div>
                 </div>
@@ -268,9 +276,14 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <div class="mt-4 pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
                         <span>Protected Upstream: <strong class="text-gray-200">http://127.0.0.1:8080</strong></span>
-                        <span>Proxy Gateway Port: <strong class="text-gray-200">:8000</strong></span>
+                        <div class="flex items-center space-x-2">
+                            <span>Block Threshold:</span>
+                            <input id="threshold-slider" type="range" min="0.35" max="0.95" step="0.05" value="0.65" oninput="updateThreshold(this.value)" class="w-24 accent-indigo-500 cursor-pointer">
+                            <span id="threshold-value" class="font-mono font-bold text-indigo-400">65%</span>
+                        </div>
+                        <span>Gateway Port: <strong class="text-gray-200">:8000</strong></span>
                     </div>
                 </div>
             </div>
@@ -351,6 +364,12 @@
                         <button onclick="loadSample(&quot;file:///etc/passwd&quot;)" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded text-xs">
                             <i class="fa-solid fa-server mr-1"></i> SSRF: Local File Protocol
                         </button>
+                        <button onclick="loadSample(&quot;127.0.0.1; cat /etc/passwd&quot;)" class="px-2.5 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded text-xs">
+                            <i class="fa-solid fa-terminal mr-1"></i> CMDI: Shell Injection
+                        </button>
+                        <button onclick="loadSample(&quot;../../../../etc/passwd&quot;)" class="px-2.5 py-1 bg-pink-500/10 hover:bg-pink-500/20 text-pink-400 border border-pink-500/30 rounded text-xs">
+                            <i class="fa-solid fa-folder-tree mr-1"></i> Path Traversal
+                        </button>
                         <button onclick="loadSample(&quot;apple macbook pro 16-inch m3&quot;)" class="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded text-xs">
                             <i class="fa-solid fa-check mr-1"></i> Benign: E-commerce Search
                         </button>
@@ -401,6 +420,10 @@
                         <div class="space-y-3" id="result-prob-bars">
                             <!-- Populated via JS -->
                         </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800">
+                            <p class="text-[11px] uppercase text-gray-500 font-semibold mb-1">Anti-Evasion Normalized Output</p>
+                            <pre id="result-normalized-preview" class="text-xs font-mono text-indigo-300 bg-gray-950 p-2 rounded border border-gray-800 overflow-x-auto"></pre>
+                        </div>
                     </div>
 
                     <!-- Engineered Lexical Features -->
@@ -433,7 +456,13 @@
                             <option value="SQLI">SQLi Attacks</option>
                             <option value="XSS">XSS Attacks</option>
                             <option value="SSRF">SSRF Attacks</option>
+                            <option value="CMDI">Command Injection</option>
+                            <option value="PATH_TRAVERSAL">Path Traversal</option>
                         </select>
+                        <a href="/api/waf/export?format=csv" class="px-3 py-1.5 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-semibold flex items-center space-x-1">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Export CSV</span>
+                        </a>
                         <button onclick="refreshData()" class="p-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs">
                             <i class="fa-solid fa-arrows-rotate"></i>
                         </button>
@@ -516,15 +545,36 @@
                     </div>
                 </div>
 
+                <!-- Model Comparison Benchmarks -->
+                <div class="mt-8">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Multi-Model Benchmark Comparison (6-Class Holdout)</h4>
+                    <div class="overflow-x-auto bg-gray-950 p-4 rounded-lg border border-gray-800">
+                        <table class="text-xs text-left w-full">
+                            <thead>
+                                <tr class="text-gray-400 border-b border-gray-800">
+                                    <th class="p-2">Classifier Architecture</th>
+                                    <th class="p-2">Accuracy</th>
+                                    <th class="p-2">Weighted F1</th>
+                                    <th class="p-2">Latency / Req</th>
+                                    <th class="p-2">Train Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="model-benchmarks-body" class="divide-y divide-gray-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <!-- Confusion Matrix View -->
                 <div class="mt-8">
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Confusion Matrix (Validation on 480 Unseen Samples)</h4>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Confusion Matrix (Validation on Unseen Samples)</h4>
                     <div class="overflow-x-auto bg-gray-950 p-4 rounded-lg border border-gray-800">
-                        <table class="text-xs text-center font-mono w-full max-w-lg mx-auto">
+                        <table class="text-xs text-center font-mono w-full max-w-2xl mx-auto">
                             <thead>
-                                <tr class="text-gray-400">
+                                <tr id="confusion-matrix-header" class="text-gray-400">
                                     <th class="p-2 text-left">Actual \ Predicted</th>
                                     <th class="p-2 text-emerald-400">BENIGN</th>
+                                    <th class="p-2 text-amber-400">CMDI</th>
+                                    <th class="p-2 text-pink-400">PATH_TRAVERSAL</th>
                                     <th class="p-2 text-amber-400">SQLI</th>
                                     <th class="p-2 text-rose-400">SSRF</th>
                                     <th class="p-2 text-purple-400">XSS</th>

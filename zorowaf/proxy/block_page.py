@@ -1,17 +1,18 @@
 """
 ZoroWAF - Security Block Page Generator
-Generates responsive, professional 403 Forbidden threat pages
+Generates responsive, XSS-safe 403 Forbidden threat pages
 modeled after enterprise WAF solutions (Cloudflare / AWS WAF / Akamai).
 """
+import html
+
 
 def generate_block_html(incident: dict) -> str:
-    incident_id = incident.get("incident_id", "ZWAF-UNKNOWN")
-    attack_type = incident.get("attack_type", "SECURITY_VIOLATION")
-    confidence = incident.get("confidence", 0.99)
-    client_ip = incident.get("client_ip", "127.0.0.1")
-    timestamp = incident.get("timestamp", "Just now")
-    location = incident.get("location", "Request Parameter")
-    explanation = incident.get("explanation", "Malicious activity identified.")
+    incident_id = html.escape(str(incident.get("incident_id", "ZWAF-UNKNOWN")))
+    attack_type = html.escape(str(incident.get("attack_type", "SECURITY_VIOLATION")))
+    confidence = float(incident.get("confidence", 0.99))
+    client_ip = html.escape(str(incident.get("client_ip", "127.0.0.1")))
+    timestamp = html.escape(str(incident.get("timestamp", "Just now")))
+    location = html.escape(str(incident.get("location", "Request Parameter")))
 
     conf_pct = f"{confidence * 100:.1f}%"
 
@@ -121,10 +122,6 @@ def generate_block_html(incident: dict) -> str:
             font-size: 13px;
             color: #64748b;
         }}
-        .footer a {{
-            color: #38bdf8;
-            text-decoration: none;
-        }}
         .waf-brand {{
             display: flex;
             align-items: center;
@@ -171,14 +168,14 @@ def generate_block_html(incident: dict) -> str:
                 <span class="detail-value">{client_ip}</span>
             </div>
             <div class="detail-row">
-                <span class="detail-label">Timestamp (UTC)</span>
+                <span class="detail-label">Timestamp</span>
                 <span class="detail-value">{timestamp}</span>
             </div>
         </div>
 
         <div class="footer">
             <div class="waf-brand">
-                <span class="shield-icon">🛡️</span> ZoroWAF AI Engine v1.0
+                <span class="shield-icon">&#128737;</span> ZoroWAF AI Engine v2.0
             </div>
             <div>
                 Contact your site administrator with Incident ID.
